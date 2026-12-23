@@ -1,17 +1,15 @@
-
 package jm.task.controller;
 
 import jakarta.validation.Valid;
 import jm.task.model.Role;
 import jm.task.model.User;
-import jm.task.repository.RoleRepository;
+import jm.task.service.RoleService;
 import jm.task.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -20,12 +18,12 @@ import java.util.Set;
 public class UserController {
 
     private final UserService userService;
-    private final RoleRepository roleRepository;
+    private final RoleService roleService;
 
     public UserController(UserService userService,
-                          RoleRepository roleRepository) {
+                          RoleService roleService) {
         this.userService = userService;
-        this.roleRepository = roleRepository;
+        this.roleService = roleService;
     }
 
     @GetMapping
@@ -58,7 +56,20 @@ public class UserController {
         }
 
         user.setRoles(resolveRoles(roleIds));
-        userService.saveUser(user);
+
+        try {
+            userService.saveUser(user);
+        } catch (IllegalArgumentException ex) {
+            bindingResult.rejectValue(
+                    "username",
+                    "duplicate",
+                    ex.getMessage()
+            );
+
+            model.addAttribute("selectedRoleIds", roleIds);
+            addRoles(model);
+            return "user-form";
+        }
 
         return "redirect:/admin/users";
     }
@@ -97,7 +108,20 @@ public class UserController {
         }
 
         user.setRoles(resolveRoles(roleIds));
-        userService.updateUser(user);
+
+        try {
+            userService.updateUser(user);
+        } catch (IllegalArgumentException ex) {
+            bindingResult.rejectValue(
+                    "username",
+                    "duplicate",
+                    ex.getMessage()
+            );
+
+            model.addAttribute("selectedRoleIds", roleIds);
+            addRoles(model);
+            return "user-form";
+        }
 
         return "redirect:/admin/users";
     }
@@ -114,21 +138,10 @@ public class UserController {
     }
 
     private void addRoles(Model model) {
-        model.addAttribute("roles", roleRepository.findAll());
+        model.addAttribute("roles", roleService.getAllRoles());
     }
 
     private Set<Role> resolveRoles(List<Long> roleIds) {
-        if (roleIds == null || roleIds.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Необходимо выбрать хотя бы одну роль");
-        }
-
-        List<Role> roles = roleRepository.findAllById(roleIds);
-
-        if (roles.size() != new HashSet<>(roleIds).size()) {
-            throw new IllegalArgumentException("Некорректная роль");
-        }
-
-        return new HashSet<>(roles);
+        return roleService.getRolesByIds(roleIds);
     }
 }

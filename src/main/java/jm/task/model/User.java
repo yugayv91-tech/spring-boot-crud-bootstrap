@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -22,11 +23,19 @@ public class User implements UserDetails {
 
     @NotBlank(message = "Имя обязательно")
     @Size(max = 50, message = "Имя не должно превышать 50 символов")
+    @Pattern(
+            regexp = "^[^\\p{N}]*$",
+            message = "Имя не должно содержать цифры"
+    )
     @Column(nullable = false, length = 50)
     private String name;
 
     @NotBlank(message = "Фамилия обязательна")
     @Size(max = 50, message = "Фамилия не должна превышать 50 символов")
+    @Pattern(
+            regexp = "^[^\\p{N}]*$",
+            message = "Фамилия не должна содержать цифры"
+    )
     @Column(nullable = false, length = 50)
     private String lastName;
 
@@ -35,15 +44,14 @@ public class User implements UserDetails {
     @Column
     private Integer age;
 
-    // Данные авторизации.
-    // Nullable нужен для сохранения старых записей без логина и пароля.
+    // Данные авторизации
     @Column(unique = true)
     private String username;
 
     @Column
     private String password;
 
-    // Один пользователь может иметь несколько ролей.
+    // Один пользователь может иметь несколько ролей
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "users_roles",
