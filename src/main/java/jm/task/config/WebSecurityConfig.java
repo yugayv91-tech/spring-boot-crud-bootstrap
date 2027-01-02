@@ -1,3 +1,4 @@
+
 package jm.task.config;
 
 import jm.task.service.CustomUserDetailsService;
@@ -43,18 +44,37 @@ public class WebSecurityConfig {
 
         http
                 .authenticationProvider(authenticationProvider())
+
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/css/**", "/js/**", "/error").permitAll()
-                        .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/user").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers(
+                                "/",
+                                "/login",
+                                "/403",
+                                "/css/**",
+                                "/js/**",
+                                "/error"
+                        ).permitAll()
+
+                        .requestMatchers("/admin", "/admin/**")
+                        .hasRole("ADMIN")
+
+                        .requestMatchers("/user")
+                        .hasAnyRole("USER", "ADMIN")
+
                         .anyRequest().authenticated()
                 )
+
                 .formLogin(form -> form
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
                         .successHandler(loginSuccessHandler)
                         .permitAll()
                 )
+
+                .exceptionHandling(exception -> exception
+                        .accessDeniedPage("/403")
+                )
+
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")

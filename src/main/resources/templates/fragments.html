@@ -1,27 +1,87 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <body>
-<nav th:fragment="topbar" class="navbar navbar-dark bg-dark app-navbar">
-    <div class="container-fluid px-3">
-        <div class="navbar-text text-white">
-            <strong th:text="${currentUser.username}">admin@admin</strong>
+
+<!-- TOP NAVIGATION -->
+<nav th:fragment="topbar"
+     class="navbar navbar-dark bg-dark app-navbar"
+     style="height: 36px; min-height: 36px; padding: 0;">
+
+    <div class="container-fluid px-3 d-flex align-items-center justify-content-between">
+
+        <div class="navbar-text text-white"
+             style="padding: 0; font-size: 13px;">
+
+            <strong th:text="${currentUser.username}">admin</strong>
+
             <span class="ms-2">with roles</span>
-            <span class="ms-2" th:each="role : ${currentUser.roles}" th:text="'[' + ${role.name} + ']'">[ADMIN]</span>
+
+            <span th:each="role : ${currentUser.roles}" class="ms-2">
+                [<span th:text="${#strings.replace(role.name, 'ROLE_', '')}">ADMIN</span>]
+            </span>
+
         </div>
+
         <form th:action="@{/logout}" method="post" class="m-0">
-            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-            <button type="submit" class="btn btn-link text-white-50 text-decoration-none btn-sm">Logout</button>
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button type="submit"
+                    class="btn btn-link text-white-50 text-decoration-none btn-sm"
+                    style="padding: 0; font-size: 12px;">
+                Logout
+            </button>
+
         </form>
+
     </div>
 </nav>
-<aside th:fragment="sidebar(active)" class="app-sidebar">
-    <nav class="nav nav-pills flex-column">
-        <a th:if="${currentUser.roles.?[name == 'ROLE_ADMIN'].size() > 0}"
-           th:href="@{/admin/users}" class="nav-link text-center"
-           th:classappend="${active == 'admin'} ? ' active' : ''">Admin</a>
-        <a th:href="@{/user}" class="nav-link text-center"
-           th:classappend="${active == 'user'} ? ' active' : ''">User</a>
+
+
+<!-- SIDEBAR -->
+<aside th:fragment="sidebar(active)"
+       class="app-sidebar"
+       style="width: 182px; min-width: 182px; min-height: calc(100vh - 36px); background: #fff; border-right: 1px solid #dee2e6;">
+
+    <nav class="nav nav-pills flex-column" style="padding-top: 14px;">
+
+        <!-- ADMIN ACTIVE -->
+        <a th:if="${active == 'admin'}"
+           th:href="@{/admin/users}"
+           class="nav-link text-center active"
+           style="height: 26px; padding: 5px 10px; border-radius: 0; font-size: 12px;">
+            Admin
+        </a>
+
+        <!-- ADMIN INACTIVE -->
+        <a th:unless="${active == 'admin'}"
+           th:href="@{/admin/users}"
+           class="nav-link text-center"
+           style="height: 26px; padding: 5px 10px; border-radius: 0; font-size: 12px;">
+            Admin
+        </a>
+
+        <!-- USER ACTIVE -->
+        <a th:if="${active == 'user'}"
+           th:href="@{/user}"
+           class="nav-link text-center active"
+           style="height: 26px; padding: 5px 10px; border-radius: 0; font-size: 12px;">
+            User
+        </a>
+
+        <!-- USER INACTIVE -->
+        <a th:unless="${active == 'user'}"
+           th:href="@{/user}"
+           class="nav-link text-center"
+           style="height: 26px; padding: 5px 10px; border-radius: 0; font-size: 12px;">
+            User
+        </a>
+
     </nav>
 </aside>
+
 </body>
 </html>

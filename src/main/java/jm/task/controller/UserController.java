@@ -5,6 +5,7 @@ import jm.task.model.Role;
 import jm.task.model.User;
 import jm.task.service.RoleService;
 import jm.task.service.UserService;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -26,9 +27,17 @@ public class UserController {
         this.roleService = roleService;
     }
 
+    @ModelAttribute
+    public void addCurrentUser(
+            @AuthenticationPrincipal User currentUser,
+            Model model) {
+        model.addAttribute("currentUser", currentUser);
+    }
+
     @GetMapping
     public String getAllUsers(Model model) {
         model.addAttribute("users", userService.getAllUsers());
+        model.addAttribute("roles", roleService.getAllRoles());
         return "users";
     }
 
@@ -44,8 +53,7 @@ public class UserController {
     public String saveUser(
             @Valid @ModelAttribute("user") User user,
             BindingResult bindingResult,
-            @RequestParam(value = "roleIds", required = false)
-            List<Long> roleIds,
+            @RequestParam(value = "roleIds", required = false) List<Long> roleIds,
             Model model) {
 
         if (bindingResult.hasErrors()) {
@@ -96,8 +104,7 @@ public class UserController {
     public String updateUser(
             @Valid @ModelAttribute("user") User user,
             BindingResult bindingResult,
-            @RequestParam(value = "roleIds", required = false)
-            List<Long> roleIds,
+            @RequestParam(value = "roleIds", required = false) List<Long> roleIds,
             Model model) {
 
         if (bindingResult.hasErrors()) {

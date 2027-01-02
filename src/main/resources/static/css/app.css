@@ -1,0 +1,538 @@
+
+/* ========================================
+   GENERAL
+======================================== */
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #212529;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   TOP NAVIGATION
+======================================== */
+
+.app-navbar {
+    height: 56px;
+    min-height: 56px;
+    padding: 0 16px;
+    background-color: #212529 !important;
+    border-bottom: 1px solid #343a40;
+}
+
+.app-navbar .container-fluid {
+    height: 100%;
+}
+
+.app-navbar .navbar-text {
+    color: #ffffff !important;
+    font-size: 14px;
+}
+
+.app-navbar .navbar-text strong {
+    font-weight: 700;
+}
+
+.app-navbar .btn-link {
+    padding: 6px 0;
+    color: #adb5bd !important;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.app-navbar .btn-link:hover {
+    color: #ffffff !important;
+}
+
+/* ========================================
+   APPLICATION LAYOUT
+======================================== */
+
+.app-layout {
+    display: flex;
+    min-height: calc(100vh - 56px);
+    width: 100%;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.app-sidebar {
+    flex: 0 0 180px;
+    width: 180px;
+    min-height: calc(100vh - 56px);
+    padding: 20px 8px;
+    background-color: #ffffff;
+    border-right: 1px solid #dee2e6;
+}
+
+.app-sidebar .nav {
+    gap: 2px;
+}
+
+.app-sidebar .nav-link {
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 8px 12px;
+    color: #0d6efd;
+    font-size: 13px;
+    font-weight: 400;
+    text-align: center;
+    border-radius: 0;
+    transition: background-color 0.15s ease;
+}
+
+.app-sidebar .nav-link:hover {
+    color: #0a58ca;
+    background-color: #e9ecef;
+}
+
+.app-sidebar .nav-link.active {
+    color: #ffffff !important;
+    background-color: #0d6efd;
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 30px 40px;
+    background-color: #f8f9fa;
+}
+
+.page-title {
+    margin: 0 0 12px;
+    color: #212529;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* ========================================
+   PANELS
+======================================== */
+
+.card {
+    overflow: hidden;
+    border: 1px solid #dee2e6;
+    border-radius: 0;
+    background-color: #ffffff;
+    box-shadow: none;
+}
+
+.card-header {
+    padding: 12px 14px;
+    color: #212529;
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #dee2e6;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 16px;
+}
+
+.admin-panel {
+    max-width: 650px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+/* ========================================
+   TABS
+======================================== */
+
+.nav-tabs {
+    border-bottom: 1px solid #dee2e6;
+}
+
+.nav-tabs .nav-link {
+    padding: 10px 13px;
+    color: #0d6efd;
+    font-size: 13px;
+    border: 1px solid transparent;
+    border-radius: 5px 5px 0 0;
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: #e9ecef #e9ecef #dee2e6;
+}
+
+.nav-tabs .nav-link.active {
+    color: #495057;
+    background-color: #ffffff;
+    border-color: #dee2e6 #dee2e6 #ffffff;
+}
+
+/* ========================================
+   TABLES
+======================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    margin-bottom: 0;
+    color: #212529;
+    vertical-align: middle;
+    border-color: #dee2e6;
+    font-size: 13px;
+}
+
+.table thead th {
+    padding: 11px 12px;
+    color: #212529;
+    background-color: #f1f3f5;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.table tbody td {
+    padding: 11px 12px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.table tbody tr:nth-child(odd) td {
+    background-color: #f1f1f1;
+}
+
+.table tbody tr:hover td {
+    background-color: #e9ecef;
+}
+
+.table th,
+.table td {
+    vertical-align: middle;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn {
+    padding: 6px 13px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: none !important;
+}
+
+.btn-primary {
+    color: #ffffff;
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+.btn-success {
+    color: #ffffff;
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.btn-success:hover {
+    background-color: #157347;
+    border-color: #146c43;
+}
+
+.btn-info {
+    color: #ffffff;
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+}
+
+.btn-info:hover {
+    color: #ffffff;
+    background-color: #138496;
+    border-color: #117a8b;
+}
+
+.btn-danger {
+    color: #ffffff;
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #bb2d3b;
+    border-color: #b02a37;
+}
+
+.btn-secondary {
+    color: #ffffff;
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+/* ========================================
+   FORMS
+======================================== */
+
+.form-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #212529;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    min-height: 36px;
+    padding: 6px 10px;
+    color: #212529;
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+select[multiple] {
+    min-height: 75px;
+}
+
+/* ========================================
+   MODAL WINDOWS
+======================================== */
+
+.modal {
+    z-index: 1055;
+}
+
+.modal-backdrop {
+    z-index: 1050;
+    background-color: #000000;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+.modal-dialog {
+    max-width: 360px;
+    margin: 48px auto;
+}
+
+.modal-content {
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    min-height: 48px;
+    padding: 12px 14px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.modal-title {
+    color: #212529;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.modal-header .btn-close {
+    width: 12px;
+    height: 12px;
+    padding: 5px;
+}
+
+.modal-body {
+    padding: 14px 24px;
+}
+
+.modal-body .form-group {
+    margin-bottom: 13px;
+    text-align: center;
+}
+
+.modal-body .form-label {
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+    width: 132px;
+    min-height: 26px;
+    margin: 0 auto;
+    padding: 3px 7px;
+    font-size: 12px;
+}
+
+.modal-body select[multiple] {
+    height: 76px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 10px 14px;
+    border-top: 1px solid #dee2e6;
+}
+
+.modal-footer .btn {
+    min-width: 60px;
+}
+
+/* ========================================
+   LOGIN PAGE
+======================================== */
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding-top: 95px;
+    background-color: #f5f5f5;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 194px;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.login-card .card-body {
+    padding: 0;
+}
+
+.login-card h1,
+.login-card h2,
+.login-card h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 400;
+    text-align: center;
+}
+
+.login-card .form-control {
+    height: 31px;
+    min-height: 31px;
+    border-radius: 0;
+    font-size: 12px;
+}
+
+.login-card .btn {
+    width: 100%;
+    height: 32px;
+    margin-top: 7px;
+    padding: 5px;
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* ========================================
+   VALIDATION
+======================================== */
+
+.alert {
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.text-danger {
+    color: #dc3545 !important;
+    font-size: 12px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 767.98px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .app-sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 8px;
+        border-right: none;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .app-sidebar .nav {
+        flex-direction: row;
+        gap: 5px;
+    }
+
+    .app-sidebar .nav-link {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    .main-content {
+        padding: 20px 12px;
+    }
+
+    .page-title {
+        font-size: 23px;
+    }
+
+    .modal-dialog {
+        max-width: calc(100% - 24px);
+        margin: 24px auto;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+
+    .table th,
+    .table td {
+        padding: 8px;
+    }
+}
